@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Infinity Envelopes</title>
+<meta name="description" content="Premium Envelope Solutions & Industrial Machinery"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0e1a25;
+  --ink2:#1c2e3e;
+  --amber:#D4860A;
+  --amber-lt:#F5A623;
+  --cream:#F7F3EE;
+  --cream2:#EDE8E1;
+  --sand:#D9CFBF;
+  --white:#FFFFFF;
+  --gray:#6B7B8D;
+  --gray2:#8FA0B0;
+  --border:#DDD5C8;
+  --border2:#E8E2D9;
+  --radius:14px;
+  --shadow:0 2px 16px rgba(14,26,37,.07);
+  --shadow-lg:0 12px 48px rgba(14,26,37,.14);
+  --tr:.28s cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);background:var(--white);overflow-x:hidden;line-height:1.65}
+h1,h2,h3,h4,h5{font-family:'Fraunces',serif;line-height:1.12;color:var(--ink)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+ul{list-style:none}
+button{cursor:pointer;font-family:inherit}
+.container{max-width:1200px;margin:0 auto;padding:0 28px}
+.section{padding:96px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:16px}
+.eyebrow::before{content:'';display:inline-block;width:18px;height:2px;background:var(--amber);border-radius:2px}
+.section-title{font-size:clamp(2rem,4.5vw,3rem);font-weight:700;margin-bottom:16px;color:var(--ink)}
+.section-sub{font-size:1.02rem;color:var(--gray);max-width:500px;margin-bottom:52px;line-height:1.75}
+.accent{color:var(--amber)}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:8px;font-weight:600;font-size:.9rem;border:2px solid transparent;transition:var(--tr);white-space:nowrap;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif}
+.btn-primary{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.btn-primary:hover{background:var(--ink2);transform:translateY(-2px);box-shadow:0 8px 28px rgba(14,26,37,.25)}
+.btn-amber{background:var(--amber-lt);color:var(--ink);border-color:var(--amber-lt)}
+.btn-amber:hover{background:var(--amber);border-color:var(--amber);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn-outline:hover{background:var(--ink);color:#fff}
+.btn-outline-light{background:transparent;color:rgba(255,255,255,.9);border-color:rgba(255,255,255,.4)}
+.btn-outline-light:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.7)}
+.btn-wa{background:#25D366;color:#fff;border-color:#25D366}
+.btn-wa:hover{background:#1da851;transform:translateY(-2px);box-shadow:0 6px 22px rgba(37,211,102,.35)}
+
+/* ── NAVBAR ── */
+#navbar{position:sticky;top:0;z-index:900;background:var(--ink);transition:box-shadow var(--tr)}
+#navbar.scrolled{box-shadow:0 4px 32px rgba(0,0,0,.3)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px}
+.nav-logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.logo-mark{width:38px;height:38px;background:var(--amber-lt);border-radius:9px;display:grid;place-items:center;font-family:'Fraunces',serif;font-weight:800;font-size:1.1rem;color:var(--ink);flex-shrink:0}
+.logo-text{font-family:'Fraunces',serif;font-weight:700;font-size:1.1rem;color:#fff;line-height:1.1}
+.logo-text span{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:.6rem;font-weight:400;color:rgba(255,255,255,.45);letter-spacing:.12em;text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:3px}
+.nav-link{padding:8px 14px;color:rgba(255,255,255,.75);font-size:.87rem;font-weight:500;border-radius:7px;transition:var(--tr);cursor:pointer;border:none;background:none;font-family:'Plus Jakarta Sans',sans-serif;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.nav-link:hover,.nav-link.active{color:#fff;background:rgba(255,255,255,.09)}
+.nav-item{position:relative}
+.chevron{font-size:.6rem;opacity:.6;transition:transform var(--tr)}
+.nav-item:hover .chevron{transform:rotate(180deg)}
+.dropdown{position:absolute;top:calc(100% + 10px);left:0;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow-lg);min-width:200px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:var(--tr);border:1px solid var(--border2);overflow:hidden;z-index:10}
+.nav-item:hover .dropdown{opacity:1;visibility:visible;transform:translateY(0)}
+.dropdown a{display:block;padding:10px 18px;font-size:.85rem;color:var(--ink);border-bottom:1px solid var(--border2);transition:var(--tr)}
+.dropdown a:last-child{border-bottom:none}
+.dropdown a:hover{background:var(--cream);color:var(--amber);padding-left:24px}
+.nav-cta{margin-left:10px}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:7px;cursor:pointer}
+.hamburger span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:var(--tr)}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.mobile-nav{display:none;background:var(--ink2);border-top:1px solid rgba(255,255,255,.07);padding:10px 0 18px}
+.mobile-nav.open{display:block}
+.mobile-nav a{display:block;padding:10px 24px;color:rgba(255,255,255,.75);font-size:.88rem;border-bottom:1px solid rgba(255,255,255,.04);transition:var(--tr)}
+.mobile-nav a:hover{color:var(--amber-lt)}
+.mob-label{font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);padding:12px 24px 4px}
+
+/* ── HERO ── */
+.hero{background:var(--ink);min-height:90vh;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero-noise{position:absolute;inset:0;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");background-size:200px}
+.hero-glow{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(212,134,10,.12) 0%,transparent 65%);right:-100px;top:-100px;pointer-events:none}
+.hero-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:80px 80px}
+.hero-content{position:relative;z-index:2;max-width:700px}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--amber-lt);margin-bottom:20px}
+.hero-kicker::before{content:'';width:24px;height:2px;background:var(--amber-lt)}
+h1.hero-headline{font-size:clamp(2.8rem,7vw,4.8rem);font-weight:700;color:#fff;margin-bottom:20px;line-height:1.04}
+.hero-sub{font-size:1.05rem;color:rgba(255,255,255,.6);margin-bottom:38px;max-width:500px;line-height:1.8}
+.hero-btns{display:flex;gap:13px;flex-wrap:wrap}
+.hero-rule{border:none;border-top:1px solid rgba(255,255,255,.1);margin:52px 0 44px}
+.hero-stats{display:flex;gap:0}
+.hero-stat{padding-right:44px;border-right:1px solid rgba(255,255,255,.1);margin-right:44px}
+.hero-stat:last-child{border-right:none;margin-right:0;padding-right:0}
+.stat-n{font-family:'Fraunces',serif;font-size:2.2rem;font-weight:700;color:var(--amber-lt);line-height:1}
+.stat-l{font-size:.78rem;color:rgba(255,255,255,.45);margin-top:4px;letter-spacing:.04em}
+
+/* ── TABS (Products / Machinery selector) ── */
+.catalogue-nav{background:var(--cream);border-bottom:2px solid var(--border)}
+.cat-tabs{display:flex;gap:0}
+.cat-tab{padding:18px 32px;font-family:'Fraunces',serif;font-size:1.05rem;font-weight:600;color:var(--gray);border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer;transition:var(--tr);border-top:none;border-left:none;border-right:none;background:none;display:flex;align-items:center;gap:8px}
+.cat-tab:hover{color:var(--ink)}
+.cat-tab.active{color:var(--ink);border-bottom-color:var(--amber)}
+.cat-count{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;background:var(--ink);color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-size:.72rem;font-weight:700;border-radius:100px}
+.cat-tab.active .cat-count{background:var(--amber)}
+
+/* ── CATALOGUE SECTION ── */
+.catalogue-section{background:var(--cream);min-height:600px}
+.catalogue-pane{display:none}
+.catalogue-pane.active{display:block}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px}
+
+/* ── PRODUCT CARDS ── */
+.prod-card{background:var(--white);border-radius:var(--radius);border:1px solid var(--border2);overflow:hidden;transition:var(--tr);display:flex;flex-direction:column;cursor:pointer;position:relative}
+.prod-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--amber)}
+.prod-card:hover .prod-card-overlay{opacity:1}
+.prod-card-img{height:220px;background:var(--cream2);position:relative;overflow:hidden;flex-shrink:0}
+.prod-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.prod-card:hover .prod-card-img img{transform:scale(1.06)}
+.prod-no-img{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3.5rem}
+.prod-badge{position:absolute;top:14px;left:14px;font-size:.7rem;font-weight:700;padding:5px 11px;border-radius:100px;letter-spacing:.06em;text-transform:uppercase}
+.badge-env{background:var(--amber-lt);color:var(--ink)}
+.badge-new{background:var(--ink);color:#fff}
+.badge-used{background:var(--gray);color:#fff}
+.prod-card-body{padding:22px 24px;flex:1}
+.prod-card-body h3{font-size:1.12rem;font-weight:700;margin-bottom:8px;transition:color var(--tr)}
+.prod-card:hover .prod-card-body h3{color:var(--amber)}
+.prod-card-body p{font-size:.87rem;color:var(--gray);line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.prod-card-footer{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;border-top:1px solid var(--border2);background:var(--cream);flex-shrink:0}
+.prod-card-footer-info{font-size:.8rem;color:var(--gray)}
+.prod-view-btn{display:flex;align-items:center;gap:5px;font-size:.82rem;font-weight:600;color:var(--amber);font-family:'Plus Jakarta Sans',sans-serif}
+.prod-view-btn svg{transition:transform var(--tr)}
+.prod-card:hover .prod-view-btn svg{transform:translateX(3px)}
+
+/* ── PRODUCT DETAIL MODAL ── */
+.pdm-overlay{display:none;position:fixed;inset:0;background:rgba(14,26,37,.6);z-index:1000;overflow-y:auto;padding:32px 20px;backdrop-filter:blur(4px)}
+.pdm-overlay.open{display:flex;align-items:flex-start;justify-content:center}
+.pdm{background:var(--white);border-radius:20px;width:100%;max-width:880px;overflow:hidden;position:relative;animation:pdm-in .32s cubic-bezier(.34,1.12,.64,1) both}
+@keyframes pdm-in{from{opacity:0;transform:scale(.94) translateY(24px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.pdm-close{position:absolute;top:18px;right:18px;width:36px;height:36px;border-radius:50%;background:var(--cream);border:none;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--tr);z-index:5}
+.pdm-close:hover{background:var(--sand)}
+.pdm-layout{display:grid;grid-template-columns:1fr 1fr}
+.pdm-gallery{background:var(--cream2);position:relative;min-height:420px}
+.pdm-main-img{width:100%;height:420px;object-fit:cover;display:block}
+.pdm-no-img{width:100%;height:420px;display:flex;align-items:center;justify-content:center;font-size:5rem}
+.pdm-thumbs{display:flex;gap:8px;padding:12px;background:var(--cream)}
+.pdm-thumb{width:60px;height:48px;border-radius:7px;overflow:hidden;cursor:pointer;border:2px solid transparent;transition:var(--tr)}
+.pdm-thumb.active{border-color:var(--amber)}
+.pdm-thumb img{width:100%;height:100%;object-fit:cover}
+.pdm-info{padding:36px;overflow-y:auto;max-height:600px;display:flex;flex-direction:column}
+.pdm-badge{display:inline-block;font-size:.7rem;font-weight:700;padding:4px 11px;border-radius:100px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+.pdm-info h2{font-size:1.7rem;font-weight:700;margin-bottom:12px;line-height:1.2}
+.pdm-desc{font-size:.92rem;color:var(--gray);line-height:1.8;margin-bottom:24px}
+.pdm-specs{margin-bottom:24px}
+.pdm-specs h4{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gray2);margin-bottom:12px}
+.spec-table{width:100%;border-collapse:collapse}
+.spec-table tr{border-bottom:1px solid var(--border2)}
+.spec-table tr:last-child{border-bottom:none}
+.spec-table td{padding:9px 0;font-size:.87rem}
+.spec-table td:first-child{color:var(--gray);width:45%;padding-right:12px}
+.spec-table td:last-child{font-weight:600;color:var(--ink)}
+.pdm-price{background:var(--cream);border-radius:10px;padding:14px 16px;margin-bottom:22px;display:flex;align-items:center;justify-content:space-between}
+.pdm-price-label{font-size:.78rem;color:var(--gray);margin-bottom:2px}
+.pdm-price-val{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:700;color:var(--amber)}
+.pdm-actions{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+
+/* ── ABOUT ── */
+.about-section{background:var(--white)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.about-visual{position:relative}
+.about-img-box{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5;background:var(--cream2);display:flex;align-items:center;justify-content:center;font-size:5rem}
+.about-img-box img{width:100%;height:100%;object-fit:cover}
+.about-chip{position:absolute;bottom:28px;left:-20px;background:var(--ink);color:#fff;border-radius:12px;padding:16px 22px;box-shadow:var(--shadow-lg)}
+.about-chip .n{font-family:'Fraunces',serif;font-size:2rem;font-weight:700;color:var(--amber-lt);line-height:1}
+.about-chip .l{font-size:.72rem;margin-top:3px;color:rgba(255,255,255,.55)}
+.about-text p{font-size:.95rem;color:var(--gray);line-height:1.85;margin-bottom:16px}
+.checks{margin:22px 0 30px;display:flex;flex-direction:column;gap:10px}
+.check-item{display:flex;align-items:flex-start;gap:11px;font-size:.9rem}
+.check-icon{width:22px;height:22px;min-width:22px;border-radius:50%;background:rgba(212,134,10,.15);display:flex;align-items:center;justify-content:center;color:var(--amber);font-size:.75rem;margin-top:1px}
+
+/* ── CTA BAND ── */
+.cta-band{background:var(--ink);padding:88px 0;position:relative;overflow:hidden}
+.cta-band::after{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(212,134,10,.1) 0%,transparent 65%);right:-150px;top:-200px}
+.cta-inner{position:relative;z-index:2;text-align:center;max-width:620px;margin:0 auto}
+.cta-inner h2{font-size:clamp(1.8rem,4vw,2.8rem);color:#fff;margin-bottom:14px}
+.cta-inner p{color:rgba(255,255,255,.55);font-size:1rem;margin-bottom:34px;line-height:1.8}
+.cta-btns{display:flex;justify-content:center;gap:13px;flex-wrap:wrap}
+
+/* ── FAQ ── */
+.faq-section{background:var(--cream)}
+.faq-wrap{max-width:740px;margin:0 auto}
+.faq-item{background:var(--white);border:1px solid var(--border2);border-radius:12px;margin-bottom:10px;overflow:hidden;transition:border-color var(--tr)}
+.faq-item.open{border-color:var(--amber)}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;cursor:pointer;gap:14px;user-select:none}
+.faq-q-text{font-weight:600;font-size:.95rem}
+.faq-icon{width:28px;height:28px;min-width:28px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:1rem;transition:var(--tr)}
+.faq-item.open .faq-icon{background:var(--amber-lt);color:var(--ink);transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-item.open .faq-a{max-height:400px}
+.faq-a-inner{padding:0 24px 20px;font-size:.9rem;color:var(--gray);line-height:1.8;border-top:1px solid var(--border2);padding-top:14px}
+
+/* ── CONTACT ── */
+.contact-section{background:var(--white)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:44px;align-items:start}
+.contact-info{background:var(--ink);border-radius:var(--radius);padding:38px}
+.contact-info h3{font-size:1.3rem;color:#fff;margin-bottom:24px}
+.ci-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.ci-item:last-of-type{border-bottom:none}
+.ci-icon{width:40px;height:40px;min-width:40px;background:rgba(212,134,10,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.ci-label{font-size:.73rem;color:rgba(255,255,255,.4);margin-bottom:2px}
+.ci-val{font-size:.9rem;color:#fff}
+.wa-card{background:linear-gradient(135deg,#0e8a5e,#25D366);border-radius:var(--radius);padding:28px;color:#fff;display:flex;gap:18px;align-items:flex-start;margin-bottom:16px}
+.wa-card .ico{font-size:2.8rem;line-height:1}
+.wa-card h4{font-size:1rem;margin-bottom:5px}
+.wa-card p{font-size:.84rem;opacity:.8;margin-bottom:14px;line-height:1.6}
+.topic-cards{display:flex;flex-direction:column;gap:12px}
+.topic-card{background:var(--cream);border:1px solid var(--border2);border-radius:12px;padding:20px 24px;transition:var(--tr)}
+.topic-card:hover{border-color:var(--amber)}
+.topic-card h4{font-size:.95rem;margin-bottom:5px}
+.topic-card p{font-size:.84rem;color:var(--gray);margin-bottom:14px;line-height:1.6}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);padding:68px 0 0}
+.footer-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1.3fr;gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.07)}
+.footer-brand p{font-size:.86rem;color:rgba(255,255,255,.45);line-height:1.8;margin:14px 0 20px}
+.footer-col h4{font-family:'Plus Jakarta Sans',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:14px}
+.footer-col a{display:block;font-size:.85rem;color:rgba(255,255,255,.5);padding:4px 0;transition:var(--tr)}
+.footer-col a:hover{color:var(--amber-lt)}
+.footer-ci{display:flex;gap:9px;align-items:flex-start;margin-bottom:10px}
+.footer-ci .ico{font-size:.95rem;margin-top:2px}
+.footer-ci span{font-size:.84rem;color:rgba(255,255,255,.45);line-height:1.55}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:.8rem;color:rgba(255,255,255,.25)}
+.footer-bottom-links{display:flex;gap:18px}
+.footer-bottom-links a{color:rgba(255,255,255,.25);transition:var(--tr)}
+.footer-bottom-links a:hover{color:var(--amber-lt)}
+
+/* ── WA FLOAT ── */
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:800;width:56px;height:56px;background:#25D366;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 6px 28px rgba(37,211,102,.45);cursor:pointer;transition:var(--tr);animation:pulse-wa 2.8s infinite}
+.wa-float:hover{transform:scale(1.1)}
+@keyframes pulse-wa{0%,100%{box-shadow:0 6px 28px rgba(37,211,102,.45)}50%{box-shadow:0 6px 42px rgba(37,211,102,.7)}}
+
+/* ── ANIMATIONS ── */
+.fade-up{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+.fade-up.vis{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .about-grid{grid-template-columns:1fr;gap:40px}
+  .about-chip{left:0}
+  .contact-grid{grid-template-columns:1fr}
+  .pdm-layout{grid-template-columns:1fr}
+  .pdm-gallery{min-height:300px}
+  .pdm-main-img,.pdm-no-img{height:300px}
+  .pdm-info{max-height:none}
+}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .section{padding:60px 0}
+  .hero{min-height:auto;padding:60px 0 72px}
+  .hero-stats{flex-wrap:wrap;gap:24px}
+  .hero-stat{border-right:none;margin-right:0;padding-right:0}
+  .footer-grid{grid-template-columns:1fr;gap:28px}
+  .footer-bottom{flex-direction:column;gap:9px;text-align:center}
+  .cat-tab{padding:14px 18px;font-size:.92rem}
+  .products-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .hero-btns{flex-direction:column;align-items:flex-start}
+  .cta-btns{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header>
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">
+        <div class="logo-mark" id="nav-logo-char">P</div>
+        <div class="logo-text"><span id="nav-brand-name">PakCraft</span><span id="nav-brand-sub">Industries</span></div>
+      </a>
+      <ul class="nav-links">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item">
+          <a class="nav-link" href="#catalogue">Products <span class="chevron">▾</span></a>
+          <div class="dropdown" id="dd-products"></div>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#catalogue">Machinery <span class="chevron">▾</span></a>
+          <div class="dropdown" id="dd-machinery"></div>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+      <button class="btn btn-amber nav-cta" id="nav-cta-btn">Get a Quote</button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <div class="mob-label">Products</div>
+    <div id="mob-products"></div>
+    <div class="mob-label">Machinery</div>
+    <div id="mob-machinery"></div>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-noise"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-lines"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-kicker" id="h-tag">Trusted Since 2005</div>
+      <h1 class="hero-headline"><span id="h-line1">Premium Envelopes &</span><br><span class="accent" id="h-line2">Industrial Machinery</span></h1>
+      <p class="hero-sub" id="h-sub">Custom envelope manufacturing and India's most reliable source for envelope machinery.</p>
+      <div class="hero-btns">
+        <button class="btn btn-amber" id="h-cta-btn">💬 Enquire Now</button>
+        <a class="btn btn-outline-light" href="#catalogue">View Catalogue →</a>
+      </div>
+      <hr class="hero-rule">
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="stat-n" id="s1n">20+</div><div class="stat-l" id="s1l">Years of Experience</div></div>
+        <div class="hero-stat"><div class="stat-n" id="s2n">500+</div><div class="stat-l" id="s2l">Happy Clients</div></div>
+        <div class="hero-stat"><div class="stat-n" id="s3n">50M+</div><div class="stat-l" id="s3l">Envelopes Made</div></div>
+        <div class="hero-stat"><div class="stat-n" id="s4n">200+</div><div class="stat-l" id="s4l">Machines Supplied</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOGUE (Products + Machinery tabs) -->
+<div class="catalogue-nav" id="catalogue">
+  <div class="container">
+    <div class="cat-tabs">
+      <button class="cat-tab active" data-pane="products">✉️ Products <span class="cat-count" id="tab-count-products">0</span></button>
+      <button class="cat-tab" data-pane="machinery">⚙️ Machinery <span class="cat-count" id="tab-count-machinery">0</span></button>
+    </div>
+  </div>
+</div>
+<section class="catalogue-section section">
+  <div class="container">
+
+    <!-- PRODUCTS PANE -->
+    <div class="catalogue-pane active" id="pane-products">
+      <div class="eyebrow fade-up">Envelope Products</div>
+      <h2 class="section-title fade-up">Custom Envelopes</h2>
+      <p class="section-sub fade-up">Every size, every spec — manufactured in-house with consistent quality.</p>
+      <div class="products-grid" id="products-grid"></div>
+    </div>
+
+    <!-- MACHINERY PANE -->
+    <div class="catalogue-pane" id="pane-machinery">
+      <div class="eyebrow fade-up">Industrial Equipment</div>
+      <h2 class="section-title fade-up">Machinery</h2>
+      <p class="section-sub fade-up">New and used envelope making, printing, and cutting machines — all inspected and ready.</p>
+      <div class="products-grid" id="machinery-grid"></div>
+      <div style="text-align:center;margin-top:52px" class="fade-up">
+        <p style="color:var(--gray);margin-bottom:16px;font-size:.92rem">Have a machine to sell?</p>
+        <button class="btn btn-outline" id="sell-machine-btn">🔁 Sell Your Machine</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about-section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual fade-up">
+        <div class="about-img-box" id="about-img-box">🏭</div>
+        <div class="about-chip"><div class="n" id="about-years">20+</div><div class="l">Years Strong</div></div>
+      </div>
+      <div class="about-text fade-up d1">
+        <div class="eyebrow">Who We Are</div>
+        <h2 class="section-title" id="about-title">India's Trusted Name in Envelopes & Machinery</h2>
+        <p id="about-p1">Founded in 2005, PakCraft Industries started as a small envelope manufacturing unit in Mumbai.</p>
+        <p id="about-p2">Our dual expertise sets us apart: we don't just sell machines — we use them.</p>
+        <ul class="checks" id="about-checks"></ul>
+        <button class="btn btn-primary" id="about-wa-btn">💬 Talk to Us</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <div class="container">
+    <div class="cta-inner fade-up">
+      <div class="eyebrow" style="color:var(--amber-lt);justify-content:center">Talk to Us Today</div>
+      <h2>Ready to Place an Order?</h2>
+      <p>One WhatsApp message is all it takes. We respond within 30 minutes during business hours.</p>
+      <div class="cta-btns">
+        <button class="btn btn-amber" id="cta-env-btn">💬 Enquire About Envelopes</button>
+        <button class="btn btn-outline-light" id="cta-mach-btn">⚙️ Enquire About Machinery</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq-section" id="faq">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:52px">
+      <div class="eyebrow fade-up" style="justify-content:center">Common Questions</div>
+      <h2 class="section-title fade-up" style="max-width:500px;margin:0 auto 14px">Frequently Asked Questions</h2>
+      <p class="fade-up" style="color:var(--gray);font-size:.95rem;max-width:440px;margin:0 auto">Everything about our envelopes, machinery, and ordering process.</p>
+    </div>
+    <div class="faq-wrap" id="faq-list"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-section" id="contact">
+  <div class="container">
+    <div class="eyebrow fade-up">Reach Out</div>
+    <h2 class="section-title fade-up">Contact Us</h2>
+    <p class="section-sub fade-up">Fastest response via WhatsApp. Mon–Sat, 9 AM – 6 PM IST.</p>
+    <div class="contact-grid">
+      <div class="fade-up">
+        <div class="contact-info">
+          <h3>Get in Touch</h3>
+          <div class="ci-item"><div class="ci-icon">📍</div><div><div class="ci-label">Address</div><div class="ci-val" id="c-address">—</div></div></div>
+          <div class="ci-item"><div class="ci-icon">📞</div><div><div class="ci-label">Phone</div><div class="ci-val" id="c-phone">—</div></div></div>
+          <div class="ci-item"><div class="ci-icon">✉️</div><div><div class="ci-label">Email</div><div class="ci-val" id="c-email">—</div></div></div>
+          <div class="ci-item"><div class="ci-icon">🕒</div><div><div class="ci-label">Hours</div><div class="ci-val" id="c-hours">—</div></div></div>
+        </div>
+      </div>
+      <div class="fade-up d1">
+        <div class="wa-card">
+          <div class="ico">💬</div>
+          <div>
+            <h4>Chat on WhatsApp</h4>
+            <p>Tap below to start a conversation directly with our team. We respond fast.</p>
+            <button class="btn btn-outline-light" id="wa-main-btn" style="font-size:.84rem;padding:10px 18px">Open WhatsApp →</button>
+          </div>
+        </div>
+        <div class="topic-cards">
+          <div class="topic-card">
+            <h4>📦 Envelope Enquiry</h4>
+            <p>Custom sizes, bulk pricing, samples, or delivery timelines.</p>
+            <button class="btn btn-wa" id="wa-env-btn" style="font-size:.84rem;padding:10px 18px">💬 Enquire About Envelopes</button>
+          </div>
+          <div class="topic-card">
+            <h4>⚙️ Machinery Enquiry</h4>
+            <p>New or used machines, specs, installation, or pricing.</p>
+            <button class="btn btn-wa" id="wa-mach-btn" style="font-size:.84rem;padding:10px 18px">💬 Enquire About Machinery</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" style="display:flex;align-items:center;gap:10px;text-decoration:none">
+          <div class="logo-mark" id="f-logo-char">P</div>
+          <div class="logo-text" style="color:#fff"><span id="f-brand-name">PakCraft</span><span style="color:rgba(255,255,255,.35)">Industries</span></div>
+        </a>
+        <p id="f-tagline">Leading manufacturer of custom envelopes and supplier of envelope machinery since 2005.</p>
+        <button class="btn btn-wa" id="f-wa-btn">💬 Chat on WhatsApp</button>
+      </div>
+      <div class="footer-col"><h4>Products</h4><div id="f-products"></div></div>
+      <div class="footer-col"><h4>Machinery</h4><div id="f-machinery"></div></div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-ci"><span class="ico">📍</span><span id="f-address">—</span></div>
+        <div class="footer-ci"><span class="ico">📞</span><span id="f-phone">—</span></div>
+        <div class="footer-ci"><span class="ico">✉️</span><span id="f-email">—</span></div>
+        <div class="footer-ci"><span class="ico">🕒</span><span id="f-hours">—</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span id="f-copy">© 2025 PakCraft Industries. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+        <a href="admin.html" style="opacity:.4">Admin ↗</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="pdm-overlay" id="pdm-overlay">
+  <div class="pdm" id="pdm">
+    <button class="pdm-close" id="pdm-close">✕</button>
+    <div class="pdm-layout" id="pdm-layout">
+      <!-- filled by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- WA FLOAT -->
+<button class="wa-float" id="wa-float">💬</button>
+
+<script>
+// ── DEFAULTS ──────────────────────────────────────────────────────────────
+const DEFAULTS = {
+  settings:{siteName:'PakCraft Industries',waNumber:'91XXXXXXXXXX',waDefault:'Hello%2C%20I%20am%20interested%20in%20your%20products.',footerTagline:'Leading manufacturer of custom envelopes and supplier of envelope machinery since 2005.'},
+  home:{tag:'Trusted Since 2005',line1:'Premium Envelopes &',line2:'Industrial Machinery',sub:"Custom envelope manufacturing and India's most reliable source for envelope machinery.",ctaText:'Enquire Now',ctaMsg:'Hello%2C%20I%20want%20to%20enquire%20about%20your%20products.',s1n:'20+',s1l:'Years of Experience',s2n:'500+',s2l:'Happy Clients',s3n:'50M+',s3l:'Envelopes Made',s4n:'200+',s4l:'Machines Supplied'},
+  about:{title:"India's Trusted Name in Envelopes & Machinery",years:'20+',p1:'Founded in 2005, PakCraft Industries started as a small envelope manufacturing unit in Mumbai.',p2:"Our dual expertise sets us apart: we don't just sell machines — we use them.",checks:['ISO-certified manufacturing process','Pan-India delivery and installation','500+ satisfied clients across 20+ industries','In-house quality control at every stage'],img:''},
+  contact:{address:'123 Industrial Area, Phase 2, Mumbai',phone:'+91 XXXXX XXXXX',email:'info@pakcraft.in',hours:'Mon–Sat: 9:00 AM – 6:00 PM'},
+  products:[
+    {id:1,name:'Office Envelopes',desc:'Standard office envelopes for letters, invoices and internal communications. Suitable for A4 and A5 documents, available in white and off-white.',price:'Contact for pricing',moq:'5,000 pcs',img:'',imgs:['','','',''],specs:[['Material','80 GSM White Paper'],['Sizes','DL, C4, C5, C6'],['Closure','Gum / Peel & Seal'],['Colours','White, Cream'],['Min Order','5,000 pcs']],wa:'Hello%2C%20I%20want%20to%20enquire%20about%20Office%20Envelopes.'},
+    {id:2,name:'Courier Envelopes',desc:'Heavy-duty brown kraft envelopes built for courier and logistics use. Water-resistant outer layer and strong adhesive closure ensure safe delivery.',price:'Contact for pricing',moq:'5,000 pcs',img:'',imgs:['','','',''],specs:[['Material','90–120 GSM Kraft'],['Closure','Self-seal adhesive'],['Window','Optional'],['Min Order','5,000 pcs']],wa:'Hello%2C%20I%20want%20to%20enquire%20about%20Courier%20Envelopes.'},
+    {id:3,name:'Security Envelopes',desc:'Tamper-evident envelopes with internal security tint for banking, HR and confidential correspondence. Any attempt to open is visible.',price:'Contact for pricing',moq:'5,000 pcs',img:'',imgs:['','','',''],specs:[['Type','Tamper-evident'],['Tint','Security pattern inside'],['Closure','Peel & seal'],['Min Order','5,000 pcs']],wa:'Hello%2C%20I%20want%20to%20enquire%20about%20Security%20Envelopes.'},
+    {id:4,name:'Printed Envelopes',desc:'Brand your envelopes with your logo and colour scheme. Up to 4-colour offset printing with precise registration. Minimum 1,000 pcs.',price:'Contact for pricing',moq:'1,000 pcs',img:'',imgs:['','','',''],specs:[['Printing','1–4 colour offset'],['Substrate','Any envelope type'],['Min Order','1,000 pcs'],['Lead Time','10–14 days from artwork']],wa:'Hello%2C%20I%20want%20to%20enquire%20about%20Printed%20Envelopes.'},
+    {id:5,name:'Bulk Orders',desc:'Special pricing for orders above 50,000 pieces. Priority dispatch, dedicated account manager, available for all envelope types.',price:'Special pricing',moq:'50,000 pcs',img:'',imgs:['','','',''],specs:[['Min Order','50,000 pcs'],['Pricing','Best bulk rates'],['Dispatch','Priority'],['Account Mgr','Dedicated']],wa:'Hello%2C%20I%20want%20to%20place%20a%20bulk%20envelope%20order.'}
+  ],
+  machinery:[
+    {id:1,name:'Envelope Making Machine',desc:'Fully automatic high-speed envelope forming machine. Capable of producing up to 20,000 pcs/hr with minimal operator intervention. Suitable for DL and C-range envelopes.',price:'Contact for pricing',condition:'New',warranty:'12 months',img:'',imgs:['','','',''],specs:[['Speed','Up to 20,000 pcs/hr'],['Type','Fully automatic'],['Formats','DL, C4, C5, C6'],['Power','3-phase electric'],['Warranty','12 months']],wa:'Hello%2C%20I%20want%20to%20enquire%20about%20the%20Envelope%20Making%20Machine.'},
+    {id:2,name:'Printing Machine',desc:'Multi-colour offset printing machine designed for envelopes and flat paper. Precision registration system and quick changeover between jobs.',price:'Contact for pricing',condition:'New',warranty:'12 months',img:'',imgs:['','','',''],specs:[['Colours','Up to 4-colour'],['Type','Offset printing'],['Sheet Size','Up to A3'],['Power','Single phase'],['Warranty','12 months']],wa:'Hello%2C%20I%20want%20to%20enquire%20about%20the%20Printing%20Machine.'},
+    {id:3,name:'Used Envelope Machine',desc:'Pre-owned envelope making machine in good working condition. Physically inspected and test-batched by our technical team. Ready for immediate dispatch.',price:'Contact for pricing',condition:'Used',warranty:'3 months',img:'',imgs:['','','',''],specs:[['Condition','Good – inspected & tested'],['Serviced','Yes – before listing'],['Speed','Up to 12,000 pcs/hr'],['Warranty','3 months']],wa:'Hello%2C%20I%20want%20to%20enquire%20about%20the%20Used%20Envelope%20Machine.'},
+    {id:4,name:'Used Cutting Machine',desc:'Pre-owned guillotine cutter with electric drive. Tested and in full working order. Suitable for cutting paper stock for envelope production.',price:'Contact for pricing',condition:'Used',warranty:'3 months',img:'',imgs:['','','',''],specs:[['Type','Guillotine cutter'],['Drive','Electric'],['Condition','Good – tested'],['Warranty','3 months']],wa:'Hello%2C%20I%20want%20to%20enquire%20about%20the%20Used%20Cutting%20Machine.'}
+  ],
+  faq:[
+    {q:'What is the minimum order quantity for envelopes?',a:"Standard minimum is 5,000 pieces for plain envelopes and 1,000 pieces for custom-printed. For bulk orders above 50,000 pieces, we offer special pricing and a dedicated account manager."},
+    {q:'Can I get a custom size?',a:"Yes. We manufacture envelopes in any custom size. Share your dimensions and we'll confirm feasibility and pricing within 24 hours."},
+    {q:'Do new machines come with a warranty?',a:"All new machines come with a 12-month manufacturer's warranty, plus installation support and operator training at your facility."},
+    {q:'How are used machines inspected?',a:"Every used machine is physically inspected by our technical team. We run a full test batch before listing, so you know exactly what you're getting."},
+    {q:'How long does delivery take?',a:"Standard orders are dispatched within 5–7 working days. Printed orders take 10–14 days from artwork approval."},
+    {q:'How do I place an order?',a:"Click any Enquire Now button — it opens a WhatsApp chat with our team. We respond within 30 minutes Mon–Sat, 9 AM–6 PM."}
+  ]
+};
+
+// ── DATA ──────────────────────────────────────────────────────────────────
+function loadData(){
+  try{ const d=localStorage.getItem('pakcraft_data'); if(d) return JSON.parse(d); }catch(e){}
+  return JSON.parse(JSON.stringify(DEFAULTS));
+}
+const D = loadData();
+const wa = (msg) => window.open(`https://wa.me/${D.settings.waNumber}?text=${msg||D.settings.waDefault}`,'_blank');
+function t(id,val){ const el=document.getElementById(id); if(el) el.textContent=val||''; }
+function oc(id,fn){ const el=document.getElementById(id); if(el) el.onclick=fn; }
+
+// ── RENDER ────────────────────────────────────────────────────────────────
+function renderAll(){
+  const S=D.settings,H=D.home,A=D.about,C=D.contact;
+
+  // Brand
+  const name = S.siteName||'PakCraft Industries';
+  const brandFirst = name.split(' ')[0];
+  document.title = name;
+  t('nav-brand-name', brandFirst);
+  t('f-brand-name', brandFirst);
+  const ch = name.charAt(0).toUpperCase();
+  t('nav-logo-char', ch); t('f-logo-char', ch);
+  t('f-tagline', S.footerTagline||'');
+  t('f-copy', `© ${new Date().getFullYear()} ${name}. All rights reserved.`);
+
+  // Hero
+  t('h-tag', H.tag||'');
+  t('h-line1', H.line1||'');
+  t('h-line2', H.line2||'');
+  t('h-sub', H.sub||'');
+  const hcta = document.getElementById('h-cta-btn');
+  if(hcta){ hcta.textContent = '💬 '+(H.ctaText||'Enquire Now'); hcta.onclick=()=>wa(H.ctaMsg); }
+  t('s1n',H.s1n||''); t('s1l',H.s1l||'');
+  t('s2n',H.s2n||''); t('s2l',H.s2l||'');
+  t('s3n',H.s3n||''); t('s3l',H.s3l||'');
+  t('s4n',H.s4n||''); t('s4l',H.s4l||'');
+  oc('nav-cta-btn',()=>wa(H.ctaMsg));
+
+  // About
+  t('about-title', A.title||'');
+  t('about-years', A.years||'20+');
+  t('about-p1', A.p1||'');
+  t('about-p2', A.p2||'');
+  document.getElementById('about-checks').innerHTML=(A.checks||[]).map(c=>`<li class="check-item"><span class="check-icon">✓</span>${c}</li>`).join('');
+  const aib=document.getElementById('about-img-box');
+  if(aib){ aib.innerHTML=A.img?`<img src="${A.img}" alt="About PakCraft">`:'🏭'; }
+  oc('about-wa-btn',()=>wa(S.waDefault));
+
+  // Contact
+  t('c-address',C.address||''); t('c-phone',C.phone||'');
+  t('c-email',C.email||''); t('c-hours',C.hours||'');
+  t('f-address',C.address||''); t('f-phone',C.phone||'');
+  t('f-email',C.email||''); t('f-hours',C.hours||'');
+  oc('wa-main-btn',()=>wa(S.waDefault));
+  oc('wa-env-btn',()=>wa('Hello%2C%20I%20want%20to%20enquire%20about%20envelope%20products.'));
+  oc('wa-mach-btn',()=>wa('Hello%2C%20I%20want%20to%20enquire%20about%20machinery.'));
+  oc('cta-env-btn',()=>wa('Hello%2C%20I%20want%20to%20enquire%20about%20envelope%20products.'));
+  oc('cta-mach-btn',()=>wa('Hello%2C%20I%20want%20to%20enquire%20about%20machinery.'));
+  oc('f-wa-btn',()=>wa(S.waDefault));
+  oc('wa-float',()=>wa(S.waDefault));
+  oc('sell-machine-btn',()=>wa('Hello%2C%20I%20want%20to%20sell%20my%20machine.'));
+
+  // Products
+  const prods = D.products||[];
+  t('tab-count-products', prods.length);
+  document.getElementById('products-grid').innerHTML = prods.length
+    ? prods.map(p=>`
+      <div class="prod-card fade-up" onclick="openDetail('product',${p.id})">
+        <div class="prod-card-img">
+          ${p.img?`<img src="${p.img}" alt="${p.name}">`:'<div class="prod-no-img">✉️</div>'}
+          <span class="prod-badge badge-env">Envelope</span>
+        </div>
+        <div class="prod-card-body">
+          <h3>${p.name}</h3>
+          <p>${p.desc||''}</p>
+        </div>
+        <div class="prod-card-footer">
+          <div class="prod-card-footer-info">Min: ${p.moq||'—'}</div>
+          <span class="prod-view-btn">View Details <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </div>`).join('')
+    : `<p style="color:var(--gray);grid-column:1/-1;padding:32px 0">No products yet. <a href="admin.html" style="color:var(--amber)">Add in Admin →</a></p>`;
+
+  document.getElementById('dd-products').innerHTML=prods.map(p=>`<a href="#catalogue" onclick="showPane('products')">${p.name}</a>`).join('');
+  document.getElementById('mob-products').innerHTML=prods.map(p=>`<a href="#catalogue" onclick="showPane('products')" style="padding-left:36px">${p.name}</a>`).join('');
+  document.getElementById('f-products').innerHTML=prods.map(p=>`<a href="#catalogue" onclick="showPane('products')">${p.name}</a>`).join('');
+
+  // Machinery
+  const machs = D.machinery||[];
+  t('tab-count-machinery', machs.length);
+  document.getElementById('machinery-grid').innerHTML = machs.length
+    ? machs.map(m=>`
+      <div class="prod-card fade-up" onclick="openDetail('machine',${m.id})">
+        <div class="prod-card-img">
+          ${m.img?`<img src="${m.img}" alt="${m.name}">`:'<div class="prod-no-img">⚙️</div>'}
+          <span class="prod-badge ${m.condition==='Used'?'badge-used':'badge-new'}">${m.condition||'New'}</span>
+        </div>
+        <div class="prod-card-body">
+          <h3>${m.name}</h3>
+          <p>${m.desc||''}</p>
+        </div>
+        <div class="prod-card-footer">
+          <div class="prod-card-footer-info">Warranty: ${m.warranty||'—'}</div>
+          <span class="prod-view-btn">View Details <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </div>`).join('')
+    : `<p style="color:var(--gray);grid-column:1/-1;padding:32px 0">No machines yet. <a href="admin.html" style="color:var(--amber)">Add in Admin →</a></p>`;
+
+  document.getElementById('dd-machinery').innerHTML=machs.map(m=>`<a href="#catalogue" onclick="showPane('machinery')">${m.name}</a>`).join('');
+  document.getElementById('mob-machinery').innerHTML=machs.map(m=>`<a href="#catalogue" onclick="showPane('machinery')" style="padding-left:36px">${m.name}</a>`).join('');
+  document.getElementById('f-machinery').innerHTML=machs.map(m=>`<a href="#catalogue" onclick="showPane('machinery')">${m.name}</a>`).join('')
+    +`<a href="admin.html" style="opacity:.4;font-size:.8rem">+ Sell Machine</a>`;
+
+  // FAQ
+  const faqs = D.faq||[];
+  document.getElementById('faq-list').innerHTML=faqs.map((f,i)=>`
+    <div class="faq-item fade-up">
+      <div class="faq-q" onclick="toggleFAQ(this)">
+        <span class="faq-q-text">${f.q}</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">${f.a}</div></div>
+    </div>`).join('');
+}
+
+// ── TABS ──────────────────────────────────────────────────────────────────
+function showPane(pane){
+  document.querySelectorAll('.cat-tab').forEach(t=>t.classList.toggle('active',t.dataset.pane===pane));
+  document.querySelectorAll('.catalogue-pane').forEach(p=>p.classList.toggle('active',p.id==='pane-'+pane));
+  observe();
+}
+document.querySelectorAll('.cat-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>showPane(tab.dataset.pane));
+});
+
+// ── FAQ ───────────────────────────────────────────────────────────────────
+function toggleFAQ(q){
+  const item=q.closest('.faq-item'), open=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!open) item.classList.add('open');
+}
+
+// ── PRODUCT DETAIL MODAL ──────────────────────────────────────────────────
+let currentImgIdx = 0;
+function openDetail(type, id){
+  const item = type==='product'
+    ? (D.products||[]).find(p=>p.id===id)
+    : (D.machinery||[]).find(m=>m.id===id);
+  if(!item) return;
+
+  const imgs = item.imgs ? item.imgs.filter(Boolean) : (item.img ? [item.img] : []);
+  const isUsed = item.condition==='Used';
+  const S = D.settings;
+
+  const galleryHtml = `
+    <div class="pdm-gallery">
+      ${imgs.length
+        ? `<img class="pdm-main-img" id="pdm-main-img" src="${imgs[0]}" alt="${item.name}">`
+        : `<div class="pdm-no-img">${type==='product'?'✉️':'⚙️'}</div>`}
+      ${imgs.length>1 ? `<div class="pdm-thumbs">${imgs.map((img,i)=>`
+        <div class="pdm-thumb${i===0?' active':''}" onclick="switchImg(${i})">
+          <img src="${img}" alt="">
+        </div>`).join('')}</div>` : ''}
+    </div>`;
+
+  const specsHtml = item.specs && item.specs.length
+    ? `<div class="pdm-specs">
+        <h4>Specifications</h4>
+        <table class="spec-table">
+          ${item.specs.map(s=>`<tr><td>${s[0]}</td><td>${s[1]||'—'}</td></tr>`).join('')}
+        </table>
+      </div>` : '';
+
+  const condBadge = type==='machine'
+    ? `<span class="pdm-badge ${isUsed?'badge-used':'badge-new'}">${item.condition||'New'}</span>`
+    : `<span class="pdm-badge badge-env">Envelope</span>`;
+
+  const infoHtml = `
+    <div class="pdm-info">
+      ${condBadge}
+      <h2>${item.name}</h2>
+      <p class="pdm-desc">${item.desc||''}</p>
+      ${specsHtml}
+      <div class="pdm-price">
+        <div>
+          <div class="pdm-price-label">${type==='product'?'Pricing':'Price'}</div>
+          <div class="pdm-price-val">${item.price||'Contact for pricing'}</div>
+        </div>
+        ${type==='product'&&item.moq ? `<div style="text-align:right"><div class="pdm-price-label">Min. Order</div><div style="font-weight:600;font-size:.92rem">${item.moq}</div></div>` : ''}
+        ${type==='machine'&&item.warranty ? `<div style="text-align:right"><div class="pdm-price-label">Warranty</div><div style="font-weight:600;font-size:.92rem">${item.warranty}</div></div>` : ''}
+      </div>
+      <div class="pdm-actions">
+        <button class="btn btn-wa" onclick="window.open('https://wa.me/${S.waNumber}?text=${item.wa||S.waDefault}','_blank')">💬 Enquire on WhatsApp</button>
+        <button class="btn btn-outline" onclick="closePDM()">← Back to Catalogue</button>
+      </div>
+    </div>`;
+
+  document.getElementById('pdm-layout').innerHTML = galleryHtml + infoHtml;
+  document.getElementById('pdm-overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+  currentImgIdx = 0;
+}
+
+function switchImg(idx){
+  const main = document.getElementById('pdm-main-img');
+  const thumbs = document.querySelectorAll('.pdm-thumb');
+  if(!main) return;
+  thumbs.forEach((t,i)=>t.classList.toggle('active',i===idx));
+  const src = thumbs[idx]?.querySelector('img')?.src;
+  if(src) main.src = src;
+  currentImgIdx = idx;
+}
+
+function closePDM(){
+  document.getElementById('pdm-overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+document.getElementById('pdm-close').addEventListener('click', closePDM);
+document.getElementById('pdm-overlay').addEventListener('click', function(e){
+  if(e.target===this) closePDM();
+});
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closePDM(); });
+
+// ── NAVBAR ────────────────────────────────────────────────────────────────
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',scrollY>20);
+});
+document.getElementById('hamburger').addEventListener('click',function(){
+  this.classList.toggle('open');
+  document.getElementById('mobileNav').classList.toggle('open');
+});
+document.querySelectorAll('.mobile-nav a').forEach(a=>a.addEventListener('click',()=>{
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobileNav').classList.remove('open');
+}));
+
+// ── SCROLL ANIMATIONS ─────────────────────────────────────────────────────
+const io = new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(e.isIntersecting){ e.target.classList.add('vis'); io.unobserve(e.target); }
+}),{threshold:.1});
+function observe(){
+  document.querySelectorAll('.fade-up:not(.vis)').forEach(el=>io.observe(el));
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────
+renderAll();
+observe();
+setTimeout(observe, 200);
+window.addEventListener('storage',e=>{ if(e.key==='pakcraft_data') location.reload(); });
+</script>
+</body>
+</html>
