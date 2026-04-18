@@ -292,15 +292,73 @@ h1,h2,h3{font-family:'Fraunces',serif;font-weight:700;color:var(--white)}
 
       <!-- SETTINGS -->
       <div class="section" id="sec-settings">
+
+        <!-- LOGO -->
         <div class="form-card">
-          <div class="form-card-title">Global Settings</div>
+          <div class="form-card-title">🏷 Logo &amp; Brand</div>
           <div class="fg-grid">
-            <div class="fg full"><label>Company / site name</label><input id="s-name"/></div>
-            <div class="fg full"><label>WhatsApp number (country code + number, no spaces — e.g. 919876543210)</label><input id="s-wa" placeholder="91XXXXXXXXXX"/></div>
-            <div class="fg full"><label>Default WhatsApp message (URL-encoded)</label><input id="s-wa-msg"/></div>
+            <div class="fg full">
+              <label>Logo — Upload image (replaces the letter mark)</label>
+              <div style="display:flex;gap:14px;align-items:center;margin-top:6px">
+                <div id="logo-preview" style="width:56px;height:56px;border-radius:10px;background:var(--amber);overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:800;font-size:1.3rem;color:#0a1219;flex-shrink:0">P</div>
+                <div style="display:flex;flex-direction:column;gap:7px">
+                  <input type="file" id="logo-file" accept="image/*" style="display:none" onchange="handleLogoUpload(this)"/>
+                  <button class="btn btn-ghost btn-sm" onclick="document.getElementById('logo-file').click()">📁 Upload logo image</button>
+                  <button class="btn btn-ghost btn-sm" onclick="showLogoUrlInput()">🔗 Use image URL instead</button>
+                  <button class="btn btn-danger btn-sm" onclick="clearLogo()">✕ Remove / reset to letter</button>
+                </div>
+                <div style="flex:1">
+                  <div id="logo-url-wrap" style="display:none">
+                    <input id="s-logo-url" placeholder="https://raw.githubusercontent.com/you/repo/main/logo.png" style="width:100%;padding:9px 12px;background:var(--bg);border:1px solid var(--border2);border-radius:7px;font-size:.85rem;color:var(--white);outline:none;font-family:inherit"/>
+                    <p style="font-size:.72rem;color:var(--gray);margin-top:5px">Paste a GitHub raw image URL or any public image URL.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="fg"><label>Brand name (shown next to logo)</label><input id="s-logo-text" placeholder="PakCraft"/></div>
+            <div class="fg"><label>Brand sub-line (small text below name)</label><input id="s-logo-sub" placeholder="Industries"/></div>
+            <div class="fg full"><label>Company / page title</label><input id="s-name"/></div>
             <div class="fg full"><label>Footer tagline</label><textarea id="s-tagline"></textarea></div>
           </div>
         </div>
+
+        <!-- CONTACT CHANNELS -->
+        <div class="form-card">
+          <div class="form-card-title">📞 Contact Channels</div>
+          <div class="fg-grid">
+            <div class="fg full"><label>WhatsApp number (country code + digits, no spaces — e.g. 919876543210)</label><input id="s-wa" placeholder="91XXXXXXXXXX"/></div>
+            <div class="fg full"><label>Default WhatsApp message (URL-encoded)</label><input id="s-wa-msg"/></div>
+            <div class="fg"><label>Calling / phone number (shown as tap-to-call)</label><input id="s-call" placeholder="+91 XXXXX XXXXX"/></div>
+            <div class="fg"><label>Email address</label><input id="s-email-contact" placeholder="info@pakcraft.in"/></div>
+          </div>
+        </div>
+
+        <!-- SOCIAL MEDIA -->
+        <div class="form-card">
+          <div class="form-card-title">📱 Social Media</div>
+          <div style="font-size:.8rem;color:var(--gray);margin-bottom:14px">Leave blank to hide the icon. Paste the full profile URL.</div>
+          <div class="fg-grid">
+            <div class="fg"><label>Instagram URL</label><input id="s-instagram" placeholder="https://instagram.com/yourpage"/></div>
+            <div class="fg"><label>Facebook URL</label><input id="s-facebook" placeholder="https://facebook.com/yourpage"/></div>
+          </div>
+        </div>
+
+        <!-- IMAGE HOSTING GUIDE -->
+        <div class="form-card" style="border-color:rgba(245,166,35,.2)">
+          <div class="form-card-title" style="color:var(--amber)">📸 Images on GitHub Pages</div>
+          <p style="font-size:.84rem;color:var(--gray);line-height:1.8;margin-bottom:14px">
+            When you upload images here they are saved as base64 in your browser's localStorage — they work perfectly on your device but won't carry to other browsers or after a cache clear. For permanent images visible to everyone on your live site, follow these steps:
+          </p>
+          <ol style="font-size:.84rem;color:var(--gray);line-height:2;padding-left:18px;margin-bottom:14px">
+            <li>Add your image files to your GitHub repo (e.g. inside an <code style="background:rgba(255,255,255,.07);padding:1px 6px;border-radius:4px">images/</code> folder)</li>
+            <li>Commit and push to GitHub</li>
+            <li>Copy the raw URL: <code style="background:rgba(255,255,255,.07);padding:1px 6px;border-radius:4px">https://raw.githubusercontent.com/YOU/REPO/main/images/photo.jpg</code></li>
+            <li>When adding/editing a product, paste that URL into the <strong style="color:var(--white)">"Or paste image URL"</strong> field instead of uploading</li>
+          </ol>
+          <p style="font-size:.82rem;color:var(--amber)">💡 This way the image is hosted on GitHub and works on all devices permanently.</p>
+        </div>
+
+        <!-- DANGER -->
         <div class="danger-card" style="margin-bottom:16px">
           <div class="danger-card-title">⚠️ Danger Zone</div>
           <p style="font-size:.84rem;color:var(--gray);margin-bottom:14px">Reset all data back to factory defaults. This cannot be undone.</p>
@@ -331,7 +389,7 @@ h1,h2,h3{font-family:'Fraunces',serif;font-weight:700;color:var(--white)}
 <script>
 // ── DEFAULTS ────────────────────────────────────────────────────────────────
 const DEFAULTS = {
-  settings:{siteName:'PakCraft Industries',waNumber:'91XXXXXXXXXX',waDefault:'Hello%2C%20I%20am%20interested%20in%20your%20products.',footerTagline:'Leading manufacturer of custom envelopes and supplier of envelope machinery since 2005.'},
+  settings:{siteName:'PakCraft Industries',waNumber:'91XXXXXXXXXX',waDefault:'Hello%2C%20I%20am%20interested%20in%20your%20products.',footerTagline:'Leading manufacturer of custom envelopes and supplier of envelope machinery since 2005.',callNumber:'',instagram:'',facebook:'',logoImg:'',logoText:'PakCraft',logoSub:'Industries'},
   home:{tag:'Trusted Since 2005',line1:'Premium Envelopes &',line2:'Industrial Machinery',sub:"Custom envelope manufacturing and India's most reliable source for envelope machinery.",ctaText:'Enquire Now',ctaMsg:'Hello%2C%20I%20want%20to%20enquire%20about%20your%20products.',s1n:'20+',s1l:'Years of Experience',s2n:'500+',s2l:'Happy Clients',s3n:'50M+',s3l:'Envelopes Made',s4n:'200+',s4l:'Machines Supplied'},
   about:{title:"India's Trusted Name in Envelopes & Machinery",years:'20+',p1:'Founded in 2005, PakCraft Industries started as a small envelope manufacturing unit in Mumbai.',p2:"Our dual expertise sets us apart: we don't just sell machines — we use them.",checks:['ISO-certified manufacturing process','Pan-India delivery and installation','500+ satisfied clients across 20+ industries','In-house quality control at every stage'],img:''},
   contact:{address:'123 Industrial Area, Phase 2, Mumbai',phone:'+91 XXXXX XXXXX',email:'info@pakcraft.in',hours:'Mon–Sat: 9:00 AM – 6:00 PM'},
@@ -468,15 +526,23 @@ function buildModal(type, item){
 
   const imgHtml = `
     <span class="sec-lbl">Product Images — slot 1 is the main/cover image</span>
+    <div style="background:rgba(245,166,35,.06);border:1px solid rgba(245,166,35,.2);border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:.8rem;color:rgba(245,166,35,.9)">
+      💡 For images that work on all devices: upload to your GitHub repo and paste the raw URL below each slot instead of uploading a file.
+    </div>
     <div class="img-grid">
       ${[0,1,2,3].map(i=>`
-        <div class="img-slot${modalImgs[i]?' filled':''}" id="ms${i}" onclick="trigImg(${i})">
-          ${modalImgs[i]?`<img src="${modalImgs[i]}" alt="">`:``}
-          ${i===0?'<div class="img-main-badge">Main</div>':''}
-          <div class="plus">+</div><div class="lbl">${i===0?'Main':'Photo '+(i+1)}</div>
-          <button class="img-del" onclick="clearImg(event,${i})">✕</button>
-        </div>
-        <input type="file" id="mif${i}" accept="image/*" style="display:none" onchange="handleImg(${i},this)">`).join('')}
+        <div>
+          <div class="img-slot${modalImgs[i]?' filled':''}" id="ms${i}" onclick="trigImg(${i})">
+            ${modalImgs[i]?`<img src="${modalImgs[i]}" alt="">`:``}
+            ${i===0?'<div class="img-main-badge">Main</div>':''}
+            <div class="plus">+</div><div class="lbl">${i===0?'Main':'Photo '+(i+1)}</div>
+            <button class="img-del" onclick="clearImg(event,${i})">✕</button>
+          </div>
+          <input type="file" id="mif${i}" accept="image/*" style="display:none" onchange="handleImg(${i},this)">
+          <input id="miu${i}" type="text" placeholder="Or paste URL…" value="${modalImgs[i]&&modalImgs[i].startsWith('http')?modalImgs[i]:''}"
+            style="width:100%;margin-top:5px;padding:5px 8px;background:var(--bg);border:1px solid var(--border);border-radius:5px;font-size:.72rem;color:var(--text);outline:none;font-family:inherit"
+            oninput="handleImgUrl(${i},this.value)">
+        </div>`).join('')}
     </div>`;
 
   const specs = v('specs',[['','']]);
@@ -539,6 +605,14 @@ function clearImg(e,i){
   const sl=document.getElementById('ms'+i);
   sl.classList.remove('filled');
   sl.innerHTML=`<div class="plus">+</div><div class="lbl">${i===0?'Main':'Photo '+(i+1)}</div><button class="img-del" onclick="clearImg(event,${i})">✕</button>`;
+  const ui=document.getElementById('miu'+i); if(ui) ui.value='';
+}
+function handleImgUrl(i, url){
+  if(!url||!url.startsWith('http')) return;
+  modalImgs[i]=url;
+  const sl=document.getElementById('ms'+i);
+  sl.classList.add('filled');
+  sl.innerHTML=`<img src="${url}" alt="" onerror="this.style.display='none'"><div class="img-main-badge">${i===0?'Main':'Photo '+(i+1)}</div><button class="img-del" onclick="clearImg(event,${i})">✕</button>`;
 }
 function addSpec(){
   specIdx++;
@@ -671,6 +745,24 @@ function populateSettings(){
   document.getElementById('s-wa').value=S.waNumber||'';
   document.getElementById('s-wa-msg').value=S.waDefault||'';
   document.getElementById('s-tagline').value=S.footerTagline||'';
+  document.getElementById('s-call').value=S.callNumber||'';
+  document.getElementById('s-email-contact').value=S.emailContact||'';
+  document.getElementById('s-instagram').value=S.instagram||'';
+  document.getElementById('s-facebook').value=S.facebook||'';
+  document.getElementById('s-logo-text').value=S.logoText||'PakCraft';
+  document.getElementById('s-logo-sub').value=S.logoSub||'Industries';
+  // Logo preview
+  const prev=document.getElementById('logo-preview');
+  if(S.logoImg){
+    prev.innerHTML=`<img src="${S.logoImg}" style="width:100%;height:100%;object-fit:cover">`;
+  } else {
+    prev.innerHTML=(S.logoText||'PakCraft').charAt(0).toUpperCase();
+    prev.style.background='var(--amber)';
+  }
+  if(S.logoImg&&S.logoImg.startsWith('http')){
+    document.getElementById('s-logo-url').value=S.logoImg;
+    document.getElementById('logo-url-wrap').style.display='block';
+  }
 }
 function saveSettings(){
   D.settings=D.settings||{};
@@ -678,7 +770,40 @@ function saveSettings(){
   D.settings.waNumber=document.getElementById('s-wa').value.replace(/\s/g,'');
   D.settings.waDefault=document.getElementById('s-wa-msg').value;
   D.settings.footerTagline=document.getElementById('s-tagline').value;
+  D.settings.callNumber=document.getElementById('s-call').value.trim();
+  D.settings.emailContact=document.getElementById('s-email-contact').value.trim();
+  D.settings.instagram=document.getElementById('s-instagram').value.trim();
+  D.settings.facebook=document.getElementById('s-facebook').value.trim();
+  D.settings.logoText=document.getElementById('s-logo-text').value.trim()||'PakCraft';
+  D.settings.logoSub=document.getElementById('s-logo-sub').value.trim();
+  // Logo URL field wins if filled
+  const urlVal=document.getElementById('s-logo-url').value.trim();
+  if(urlVal&&urlVal.startsWith('http')) D.settings.logoImg=urlVal;
   saveData();
+}
+function handleLogoUpload(inp){
+  if(!inp.files[0]) return;
+  const r=new FileReader();
+  r.onload=e=>{
+    D.settings=D.settings||{}; D.settings.logoImg=e.target.result;
+    const prev=document.getElementById('logo-preview');
+    prev.innerHTML=`<img src="${e.target.result}" style="width:100%;height:100%;object-fit:cover">`;
+    document.getElementById('logo-url-wrap').style.display='none';
+    document.getElementById('s-logo-url').value='';
+  };
+  r.readAsDataURL(inp.files[0]);
+}
+function clearLogo(){
+  D.settings=D.settings||{}; D.settings.logoImg='';
+  const prev=document.getElementById('logo-preview');
+  const ch=(document.getElementById('s-logo-text').value||'PakCraft').charAt(0).toUpperCase();
+  prev.innerHTML=ch; prev.style.background='var(--amber)';
+  document.getElementById('s-logo-url').value='';
+  document.getElementById('logo-url-wrap').style.display='none';
+}
+function showLogoUrlInput(){
+  const wrap=document.getElementById('logo-url-wrap');
+  wrap.style.display=wrap.style.display==='none'?'block':'none';
 }
 
 // ── INIT ──────────────────────────────────────────────────────────────────
