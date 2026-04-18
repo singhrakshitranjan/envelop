@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Infinity Envelopes</title>
-<meta name="description" content="Premium Envelope Solutions & Industrial Machinery"/>
+<title>PakCraft Industries</title>
+<meta name="description" content="Custom envelope manufacturing and industrial machinery supply — since 2005."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"/>
 <style>
@@ -241,6 +241,14 @@ footer{background:var(--ink);padding:68px 0 0}
 .footer-bottom-links a{color:rgba(255,255,255,.25);transition:var(--tr)}
 .footer-bottom-links a:hover{color:var(--amber-lt)}
 
+/* ── SOCIAL ICONS ── */
+.social-links{display:flex;gap:10px;margin-top:18px}
+.social-link{width:36px;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;transition:var(--tr);color:rgba(255,255,255,.5);text-decoration:none;font-size:1rem}
+.social-link:hover{border-color:var(--amber-lt);color:var(--amber-lt);background:rgba(212,134,10,.08)}
+.social-link svg{width:16px;height:16px;fill:currentColor}
+.call-btn{display:inline-flex;align-items:center;gap:7px;font-size:.84rem;font-weight:600;color:var(--ink);text-decoration:none;padding:9px 16px;border-radius:8px;background:var(--cream);border:1px solid var(--border);transition:var(--tr)}
+.call-btn:hover{background:var(--sand)}
+
 /* ── WA FLOAT ── */
 .wa-float{position:fixed;bottom:28px;right:28px;z-index:800;width:56px;height:56px;background:#25D366;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 6px 28px rgba(37,211,102,.45);cursor:pointer;transition:var(--tr);animation:pulse-wa 2.8s infinite}
 .wa-float:hover{transform:scale(1.1)}
@@ -288,7 +296,7 @@ footer{background:var(--ink);padding:68px 0 0}
   <div class="container">
     <div class="nav-inner">
       <a href="#home" class="nav-logo">
-        <div class="logo-mark" id="nav-logo-char">P</div>
+        <div class="logo-mark" id="nav-logo-mark">P</div>
         <div class="logo-text"><span id="nav-brand-name">PakCraft</span><span id="nav-brand-sub">Industries</span></div>
       </a>
       <ul class="nav-links">
@@ -443,6 +451,10 @@ footer{background:var(--ink);padding:68px 0 0}
           <div class="ci-item"><div class="ci-icon">📞</div><div><div class="ci-label">Phone</div><div class="ci-val" id="c-phone">—</div></div></div>
           <div class="ci-item"><div class="ci-icon">✉️</div><div><div class="ci-label">Email</div><div class="ci-val" id="c-email">—</div></div></div>
           <div class="ci-item"><div class="ci-icon">🕒</div><div><div class="ci-label">Hours</div><div class="ci-val" id="c-hours">—</div></div></div>
+          <div id="c-call-wrap" style="display:none;margin-top:16px">
+            <a class="btn btn-amber" id="c-call-btn" href="#" style="justify-content:center;width:100%">📞 Call Us Now</a>
+          </div>
+          <div id="c-social-wrap" style="margin-top:16px"><div class="social-links" id="c-social-links" style="justify-content:flex-start"></div></div>
         </div>
       </div>
       <div class="fade-up d1">
@@ -477,11 +489,15 @@ footer{background:var(--ink);padding:68px 0 0}
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="#home" style="display:flex;align-items:center;gap:10px;text-decoration:none">
-          <div class="logo-mark" id="f-logo-char">P</div>
-          <div class="logo-text" style="color:#fff"><span id="f-brand-name">PakCraft</span><span style="color:rgba(255,255,255,.35)">Industries</span></div>
+          <div class="logo-mark" id="f-logo-mark">P</div>
+          <div class="logo-text" style="color:#fff"><span id="f-brand-name">PakCraft</span><span style="color:rgba(255,255,255,.35)" id="f-brand-sub">Industries</span></div>
         </a>
         <p id="f-tagline">Leading manufacturer of custom envelopes and supplier of envelope machinery since 2005.</p>
         <button class="btn btn-wa" id="f-wa-btn">💬 Chat on WhatsApp</button>
+        <div id="f-call-wrap" style="display:none;margin-top:10px">
+          <a class="call-btn" id="f-call-btn" href="#">📞 <span id="f-call-num"></span></a>
+        </div>
+        <div class="social-links" id="f-social-links"></div>
       </div>
       <div class="footer-col"><h4>Products</h4><div id="f-products"></div></div>
       <div class="footer-col"><h4>Machinery</h4><div id="f-machinery"></div></div>
@@ -520,7 +536,7 @@ footer{background:var(--ink);padding:68px 0 0}
 <script>
 // ── DEFAULTS ──────────────────────────────────────────────────────────────
 const DEFAULTS = {
-  settings:{siteName:'PakCraft Industries',waNumber:'91XXXXXXXXXX',waDefault:'Hello%2C%20I%20am%20interested%20in%20your%20products.',footerTagline:'Leading manufacturer of custom envelopes and supplier of envelope machinery since 2005.'},
+  settings:{siteName:'PakCraft Industries',waNumber:'91XXXXXXXXXX',waDefault:'Hello%2C%20I%20am%20interested%20in%20your%20products.',footerTagline:'Leading manufacturer of custom envelopes and supplier of envelope machinery since 2005.',callNumber:'',emailContact:'',instagram:'',facebook:'',logoImg:'',logoText:'PakCraft',logoSub:'Industries'},
   home:{tag:'Trusted Since 2005',line1:'Premium Envelopes &',line2:'Industrial Machinery',sub:"Custom envelope manufacturing and India's most reliable source for envelope machinery.",ctaText:'Enquire Now',ctaMsg:'Hello%2C%20I%20want%20to%20enquire%20about%20your%20products.',s1n:'20+',s1l:'Years of Experience',s2n:'500+',s2l:'Happy Clients',s3n:'50M+',s3l:'Envelopes Made',s4n:'200+',s4l:'Machines Supplied'},
   about:{title:"India's Trusted Name in Envelopes & Machinery",years:'20+',p1:'Founded in 2005, PakCraft Industries started as a small envelope manufacturing unit in Mumbai.',p2:"Our dual expertise sets us apart: we don't just sell machines — we use them.",checks:['ISO-certified manufacturing process','Pan-India delivery and installation','500+ satisfied clients across 20+ industries','In-house quality control at every stage'],img:''},
   contact:{address:'123 Industrial Area, Phase 2, Mumbai',phone:'+91 XXXXX XXXXX',email:'info@pakcraft.in',hours:'Mon–Sat: 9:00 AM – 6:00 PM'},
@@ -561,16 +577,60 @@ function oc(id,fn){ const el=document.getElementById(id); if(el) el.onclick=fn; 
 function renderAll(){
   const S=D.settings,H=D.home,A=D.about,C=D.contact;
 
-  // Brand
+  // Brand / Logo
   const name = S.siteName||'PakCraft Industries';
-  const brandFirst = name.split(' ')[0];
+  const logoText = S.logoText||name.split(' ')[0];
+  const logoSub  = S.logoSub||'Industries';
   document.title = name;
-  t('nav-brand-name', brandFirst);
-  t('f-brand-name', brandFirst);
-  const ch = name.charAt(0).toUpperCase();
-  t('nav-logo-char', ch); t('f-logo-char', ch);
-  t('f-tagline', S.footerTagline||'');
+  t('nav-brand-name', logoText);
+  t('f-brand-name', logoText);
+  t('nav-brand-sub', logoSub);
+  t('f-brand-sub', logoSub);
   t('f-copy', `© ${new Date().getFullYear()} ${name}. All rights reserved.`);
+  t('f-tagline', S.footerTagline||'');
+
+  // Logo mark — image or letter
+  function setLogoMark(el){
+    if(!el) return;
+    if(S.logoImg){
+      el.innerHTML=`<img src="${S.logoImg}" style="width:100%;height:100%;object-fit:cover;border-radius:9px">`;
+      el.style.background='transparent';
+    } else {
+      el.innerHTML = logoText.charAt(0).toUpperCase();
+      el.style.background='var(--amber-lt)';
+    }
+  }
+  setLogoMark(document.getElementById('nav-logo-mark'));
+  setLogoMark(document.getElementById('f-logo-mark'));
+
+  // Social links helper
+  const igSVG=`<svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>`;
+  const fbSVG=`<svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>`;
+
+  function buildSocialLinks(container){
+    if(!container) return;
+    const links=[];
+    if(S.instagram) links.push(`<a class="social-link" href="${S.instagram}" target="_blank" title="Instagram">${igSVG}</a>`);
+    if(S.facebook) links.push(`<a class="social-link" href="${S.facebook}" target="_blank" title="Facebook">${fbSVG}</a>`);
+    if(S.callNumber) links.push(`<a class="social-link" href="tel:${S.callNumber.replace(/\s/g,'')}" title="Call us" style="font-size:.9rem">📞</a>`);
+    container.innerHTML=links.join('');
+  }
+  buildSocialLinks(document.getElementById('f-social-links'));
+  buildSocialLinks(document.getElementById('c-social-links'));
+
+  // Call button
+  const callNum = S.callNumber||'';
+  const cCallWrap=document.getElementById('c-call-wrap');
+  const cCallBtn=document.getElementById('c-call-btn');
+  const fCallWrap=document.getElementById('f-call-wrap');
+  const fCallNum=document.getElementById('f-call-num');
+  if(callNum){
+    if(cCallWrap){ cCallWrap.style.display='block'; cCallBtn.href='tel:'+callNum.replace(/\s/g,''); }
+    if(fCallWrap){ fCallWrap.style.display='block'; if(fCallNum) fCallNum.textContent=callNum; document.getElementById('f-call-btn').href='tel:'+callNum.replace(/\s/g,''); }
+  } else {
+    if(cCallWrap) cCallWrap.style.display='none';
+    if(fCallWrap) fCallWrap.style.display='none';
+  }
 
   // Hero
   t('h-tag', H.tag||'');
